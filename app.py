@@ -1,9 +1,11 @@
 
 import csv
 from pathlib import Path
-
+from pathlib import Path
 DATA_DIR = Path("data")
 
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
 def load_csv(filename):
     file_path = DATA_DIR / filename
@@ -11,10 +13,7 @@ def load_csv(filename):
     if not file_path.exists():
         raise FileNotFoundError(f"File not found: {file_path}")
 
-    with open(file_path, "r", newline="", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
-
-
+    return pd.read_csv(file_path)
 def main():
     print("===== RELIEF ROUTE PROJECT =====")
 
