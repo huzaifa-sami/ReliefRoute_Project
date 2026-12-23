@@ -4,6 +4,7 @@ from pathlib import Path
 from pathlib import Path
 DATA_DIR = Path("data")
 
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 
@@ -14,6 +15,7 @@ def load_csv(filename):
         raise FileNotFoundError(f"File not found: {file_path}")
 
     return pd.read_csv(file_path)
+
 def main():
     print("===== RELIEF ROUTE PROJECT =====")
 
